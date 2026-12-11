@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: mega-link-viewer
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
