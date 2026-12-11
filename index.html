@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MEGA Viewer">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#09090f">
+  <title>MEGA Viewer — Your cloud, on screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">M</span><span>MEGA<span class="brand-light">VIEWER</span></span></a>
+    <div class="top-status"><span class="status-dot"></span> PUBLIC LINK MODE</div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> YOUR CLOUD. ON SCREEN.</div>
+      <h1>Explore your <span>MEGA</span><br>links in one place.</h1>
+      <p class="hero-copy">Paste a public share link to browse files, explore folders, and watch supported videos right here.</p>
+    </section>
+
+    <section class="link-panel" id="linkSection">
+      <label for="megaUrl">PUBLIC MEGA LINK</label>
+      <div class="url-row">
+        <div class="link-input-wrap"><span class="link-icon">↗</span><input id="megaUrl" type="url" placeholder="https://mega.nz/folder/…#…" autocomplete="url"></div>
+        <button id="openBtn"><span>Open link</span><b>↗</b></button>
+      </div>
+      <div class="panel-foot"><span>🔒</span> Link is processed by this server to retrieve shared-file details and stream media.</div>
+      <div id="message" class="message" role="status"></div>
+    </section>
+
+    <section id="workspace" class="workspace hidden">
+      <div class="section-head">
+        <div><div class="eyebrow small-eyebrow">SHARED CONTENT</div><h2 id="shareName">Your library</h2></div>
+        <div class="file-count" id="fileCount">0 ITEMS</div>
+      </div>
+      <div class="content-grid">
+        <div class="browser-card">
+          <div class="card-heading"><span class="heading-icon">▤</span><div><strong>File browser</strong><small>Browse shared folders and files</small></div></div>
+          <div id="breadcrumbs" class="breadcrumbs"></div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+        <div class="player-card" id="playerSection">
+          <div class="card-heading"><span class="heading-icon">▶</span><div><strong>Media player</strong><small id="playerSubtitle">Choose a video or audio file</small></div></div>
+          <div id="playerStage" class="player-stage">
+            <div class="empty-player"><div class="play-orb">▶</div><strong>Your next watch starts here</strong><span>Select a supported media file from the list.</span></div>
+          </div>
+          <div class="now-playing"><div class="now-icon">♫</div><div class="now-meta"><small>NOW PLAYING</small><strong id="nowTitle">Nothing selected</strong></div><span id="mediaType">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="how-item"><span>01</span><div><strong>Paste a link</strong><small>Use a public MEGA file or folder link with its key.</small></div></div>
+      <div class="how-item"><span>02</span><div><strong>Browse content</strong><small>Open folders and see the shared files.</small></div></div>
+      <div class="how-item"><span>03</span><div><strong>Press play</strong><small>Stream supported formats without saving a local copy.</small></div></div>
+    </section>
+    <footer>MEGA VIEWER <span>•</span> An independent viewer for public share links. Not affiliated with MEGA.</footer>
+  </main>
+  <nav class="mobile-nav" aria-label="Quick navigation">
+    <a href="#linkSection"><span>↗</span><small>Link</small></a>
+    <a href="#workspace"><span>▤</span><small>Browse</small></a>
+    <a href="#playerSection"><span>▶</span><small>Player</small></a>
+  </nav>
+  <script src="/app.js"></script>
+</body>
+</html>
